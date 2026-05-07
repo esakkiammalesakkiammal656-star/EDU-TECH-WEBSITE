@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Generate EduTech Images</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; max-width: 800px; margin: 2rem auto; padding: 2rem; background: #f0f9ff; }
+    button { background: #2C7DA0; color: white; border: none; padding: 12px 24px; margin: 10px; border-radius: 40px; cursor: pointer; font-size: 1rem; }
+    button:hover { background: #1F5E7A; }
+    .preview { margin: 20px 0; border: 1px solid #ccc; display: inline-block; background: white; padding: 10px; border-radius: 12px; }
+    .done { color: green; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>📸 EduTech Image Generator</h1>
+  <p>Click each button to download the image → save it into your <code>images/</code> folder.</p>
+
+  <div>
+    <button id="genLogo">⬇️ Download logo.png</button>
+    <div class="preview" id="previewLogo"></div>
+  </div>
+  <div>
+    <button id="genBanner">⬇️ Download banner.jpg</button>
+    <div class="preview" id="previewBanner"></div>
+  </div>
+  <div>
+    <button id="genCourse">⬇️ Download course1.jpg</button>
+    <div class="preview" id="previewCourse"></div>
+  </div>
+
+  <p><strong>➡️ After downloading, move all three files into your <code>images/</code> folder.</strong></p>
+  <p id="status"></p>
+
+  <script>
+    function download(dataURL, filename) {
+      const a = document.createElement('a');
+      a.href = dataURL;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      document.getElementById('status').innerHTML = `<span class="done">✅ Downloaded ${filename}</span>`;
+      setTimeout(() => document.getElementById('status').innerHTML = '', 2000);
+    }
+
+    // Generate logo.png (200x60 gradient)
+    const logoCanvas = () => {
+      const c = document.createElement('canvas'); c.width = 200; c.height = 60;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#2C7DA0'; ctx.fillRect(0, 0, 200, 60);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 32px "Segoe UI", "Inter"'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('EduTech', 100, 30);
+      const preview = document.getElementById('previewLogo');
+      preview.innerHTML = `<img src="${c.toDataURL()}" style="max-height:60px">`;
+      return c.toDataURL('image/png');
+    };
+
+    // Generate banner.jpg (800x500)
+    const bannerCanvas = () => {
+      const c = document.createElement('canvas'); c.width = 800; c.height = 500;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#1F5E7A'; ctx.fillRect(0, 0, 800, 500);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 48px "Segoe UI", "Inter"'; ctx.textAlign = 'center';
+      ctx.fillText('Learn. Build. Succeed.', 400, 220);
+      ctx.font = '28px "Segoe UI"'; ctx.fillText('Online Courses for Your Career', 400, 310);
+      const preview = document.getElementById('previewBanner');
+      preview.innerHTML = `<img src="${c.toDataURL('image/jpeg')}" style="max-width:200px">`;
+      return c.toDataURL('image/jpeg');
+    };
+
+    // Generate course1.jpg (400x200)
+    const courseCanvas = () => {
+      const c = document.createElement('canvas'); c.width = 400; c.height = 200;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#2C7DA0'; ctx.fillRect(0, 0, 400, 200);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 28px "Segoe UI"'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('Course Image', 200, 100);
+      const preview = document.getElementById('previewCourse');
+      preview.innerHTML = `<img src="${c.toDataURL('image/jpeg')}" style="max-width:150px">`;
+      return c.toDataURL('image/jpeg');
+    };
+
+    document.getElementById('genLogo').onclick = () => download(logoCanvas(), 'logo.png');
+    document.getElementById('genBanner').onclick = () => download(bannerCanvas(), 'banner.jpg');
+    document.getElementById('genCourse').onclick = () => download(courseCanvas(), 'course1.jpg');
+
+    // Show previews on load
+    logoCanvas(); bannerCanvas(); courseCanvas();
+  </script>
+</body>
+</html>

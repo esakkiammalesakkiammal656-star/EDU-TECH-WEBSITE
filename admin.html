@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trainning Trains Admin Panel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter',sans-serif; }
+    body { background:#f4f7fc; padding:2rem; }
+    .admin-container { max-width:1400px; margin:0 auto; background:white; border-radius:32px; overflow:hidden; box-shadow:0 20px 35px -12px rgba(0,0,0,0.1); }
+    .admin-header { background:#2C7DA0; color:white; padding:1.5rem 2rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; }
+    .stats { background:rgba(255,255,255,0.2); padding:8px 16px; border-radius:40px; }
+    .lead-table { padding:2rem; overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; }
+    th, td { text-align:left; padding:12px 15px; border-bottom:1px solid #e2e8f0; }
+    th { background:#eef2f6; color:#1e3a4d; }
+    tr:hover { background:#f8fafc; }
+    .empty-msg { text-align:center; padding:3rem; color:#718096; }
+    .btn-clear { background:#e53e3e; color:white; border:none; padding:10px 24px; border-radius:40px; cursor:pointer; margin:1rem 2rem 2rem auto; display:block; font-weight:600; }
+    .btn-clear:hover { background:#c53030; }
+    .back-link { display:inline-block; margin:1rem 2rem; color:#2C7DA0; text-decoration:none; font-weight:600; }
+    .badge { background:#2C7DA0; color:white; padding:4px 10px; border-radius:40px; font-size:0.7rem; }
+    @media (max-width:768px) { body { padding:1rem; } th, td { font-size:0.8rem; padding:8px; } }
+  </style>
+</head>
+<body>
+<div class="admin-container">
+  <div class="admin-header">
+    <h1><i class="fas fa-user-shield"></i> EduTech Admin Panel</h1>
+    <div class="stats" id="leadCount">Leads: 0</div>
+  </div>
+  <div class="lead-table">
+    <table>
+      <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Phone</th><th>Course</th><th>Message</th><th>Date</th></tr></thead>
+      <tbody id="leadTableBody"><tr><td colspan="7" class="empty-msg">✨ No leads yet. Submissions from contact form appear here.</td></tr></tbody>
+    </table>
+    <button id="clearLeadsBtn" class="btn-clear"><i class="fas fa-trash-alt"></i> Clear All Leads</button>
+  </div>
+  <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Homepage</a>
+</div>
+<script>
+  function escapeHtml(str) { if(!str) return ''; return str.replace(/[&<>]/g, m=>(m==='&'?'&amp;':m==='<'?'&lt;':'&gt;')); }
+  function loadLeads() {
+    let leads = JSON.parse(localStorage.getItem('tranningtrains_contact_leads') || '[]');
+    document.getElementById('leadCount').innerHTML = `Total Leads: ${leads.length}`;
+    let tbody = document.getElementById('leadTableBody');
+    if(leads.length===0){ tbody.innerHTML='<tr><td colspan="7" class="empty-msg">✨ No leads yet.</td></tr>'; return; }
+    leads.reverse();
+    let html='';
+    leads.forEach((l,i)=> { html+=`<tr><td>${i+1}</td><td><strong>${escapeHtml(l.name)}</strong></td><td>${escapeHtml(l.email)}</td><td>${escapeHtml(l.phone||'-')}</td><td><span class="badge">${escapeHtml(l.course||'-')}</span></td><td>${escapeHtml(l.message||'-')}</td><td>${escapeHtml(l.date)}</td></tr>`; });
+    tbody.innerHTML=html;
+  }
+  document.getElementById('clearLeadsBtn').onclick=()=>{ if(confirm('Delete all leads?')){ localStorage.removeItem('trainningtrains_contact_leads'); loadLeads(); alert('Cleared.'); } };
+  loadLeads();
+  setInterval(loadLeads,5000);
+</script>
+</body>
+</html>
